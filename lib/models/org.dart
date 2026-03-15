@@ -3,7 +3,7 @@ class Org {
   final String name;
   final String phone;
   final String address;
-  final List<String> tags; // '주거','일자리' 등 카테고리 태그
+  final List<String> tags;
 
   Org({
     required this.id,

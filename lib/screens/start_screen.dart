@@ -1,3 +1,4 @@
+// lib/screens/start_screen.dart
 import 'package:flutter/material.dart';
 import '../routes.dart';
 import '../widgets/primary_button.dart';
@@ -7,62 +8,77 @@ class StartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-
     return Scaffold(
       body: Stack(
-        fit: StackFit.expand,
         children: [
-          // 배경 이미지 (assets에 추가해서 pubspec.yaml에 등록해야 함)
-          Image.asset(
-            'assets/images/firstpic.jpg',
-            fit: BoxFit.cover,
+          /// 배경 이미지
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.black.withOpacity(0.2),
+                    const Color(0xFF1A3A5E).withOpacity(0.75),
+                  ],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                ),
+              ),
+            ),
           ),
-          // 반투명 오버레이
-          Container(
-            color: Colors.black.withOpacity(0.25),
-          ),
-          // 버튼들
+
+          /// 메인 콘텐츠
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Spacer(),
-                  // 로고/앱 이름 대신 간단한 문구
+                  /// 앱 이름
                   const Text(
-                    '스왑 Swapp',
+                    'Swapp',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 28,
+                      fontSize: 40,
                       fontWeight: FontWeight.bold,
+                      letterSpacing: 1.2,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 12),
+
+                  /// 큰 메인 메시지
                   const Text(
-                    '보호종료청년의 자립을\n함께 준비하는 앱',
+                    '당신의 자립을 응원합니다',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 16,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w600,
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: size.height * 0.25),
-                  PrimaryButton(
-                    label: '추천 로드맵',
-                    onTap: () {
-                      Navigator.of(context).pushNamed(AppRoutes.roadmap);
-                    },
-                  ),
                   const SizedBox(height: 12),
+
+                  /// 감성 문구
+                  const Text(
+                    '혼자가 아닌 당신의 길을 위해\n스왑이 함께합니다.',
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 15,
+                      height: 1.5,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+
+                  const SizedBox(height: 60),
+
+                  /// 시작하기 버튼
                   PrimaryButton(
-                    label: '정책 한 눈에 보기',
+                    label: '시작하기',
                     onTap: () {
-                      Navigator.of(context).pushNamed(AppRoutes.policies);
+                      Navigator.of(context)
+                          .pushNamed(AppRoutes.main, arguments: 0);
                     },
                   ),
-                  const SizedBox(height: 16),
                 ],
               ),
             ),
