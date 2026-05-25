@@ -1,16 +1,56 @@
-# swapp
+# Swapp
 
-A new Flutter project.
+Swapp is a mobile application designed to support independent living for youth transitioning out of child welfare care.
 
-## Getting Started
+The app provides roadmap-based guidance, policy information, community features, and organization resources to improve accessibility and emotional support during the independence process.
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- Independence roadmap system
+- Policy and support information
+- Organization information
+- Anonymous community board
+- Bookmark feature
+- Real-time data management with Firebase
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Tech Stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter
+- Dart
+- Firebase
+  - Firestore
+  - Firebase Storage
+- Provider (State Management)
+
+## Project Period
+
+2025.09 ~ 2025.11
+
+## Project Goal
+
+This project was created to help solve problems related to information accessibility and lack of social support for youth leaving care facilities.
+
+The service focuses on providing step-by-step guidance and user-friendly access to essential information.
+
+## Architecture
+
+- UI Layer
+- Service Layer
+- Firebase Layer
+
+The project was structured with maintainability and scalability in mind.
+
+## Future Improvements
+
+- Automatic policy updates
+- User authentication
+- AI-based personalized recommendations
+- Location-based organization services
+
+## Development Environment
+
+- Flutter
+- Android Studio
+- Visual Studio Code
+- Firebase
+- GitHub
